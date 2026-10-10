@@ -1,0 +1,34 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: akou_server_1
+      APP_PORT: 8476
+      # Programs call the API with their own akou key, which akou checks itself.
+      PROXY_AUTH_WHITELIST: "/v1/*,/healthz"
+
+  # Sets the web page's admin password to Umbrel's per-install APP_PASSWORD
+  # before the server starts, so no shell step is needed.
+  admin-password:
+    image: drumsergio/akou:1.0.0@sha256:ff7ab7ce452c1e22c781c67e7e503f47f88b8183b6566e5fa555aa7714cdd886
+    user: "1000:1000"
+    entrypoint: ["/bin/sh", "-c", "printf '%s' \"$$AKOU_ADMIN_PASSWORD\" | akou admin set-password"]
+    environment:
+      AKOU_ADMIN_PASSWORD: ${APP_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/data:/data
+
+  server:
+    image: drumsergio/akou:1.0.0@sha256:ff7ab7ce452c1e22c781c67e7e503f47f88b8183b6566e5fa555aa7714cdd886
+    user: "1000:1000"
+    restart: on-failure
+    depends_on:
+      admin-password:
+        condition: service_completed_successfully
+    environment:
+      # akou has no TLS of its own and listens on the network only behind a proxy.
+      AKOU_BEHIND_PROXY: "true"
+    volumes:
+      - ${APP_DATA_DIR}/data/data:/data
+      - ${APP_DATA_DIR}/data/models:/models

@@ -1,0 +1,37 @@
+manifestVersion: 1
+id: akou
+storage:
+  dataRoot: data
+category: ai
+name: akou
+version: "1.0.0"
+tagline: Self-hosted transcription server with speaker labels
+description: >-
+  Log in to akou's web page with the password Umbrel shows for the app. The first job downloads the speech models, about 3 GB, so it takes a few minutes.
+
+
+  akou turns audio into text on your Umbrel. A program uploads a file, gets a job id back at once, and reads the result with text, language, word and segment times and speaker labels, by long-poll, by an event feed or by a signed webhook. It also answers the OpenAI transcription endpoint (`POST /v1/audio/transcriptions`), so clients that speak it work with no code on their side. Results come as text, JSON, SRT or VTT.
+
+
+  The web page shows the job queue, the API keys, the models and the settings. Create one key per program on the Keys page; programs send it as a bearer token to the app's address.
+
+
+  The default `fast` preset runs NVIDIA Parakeet TDT 0.6B v3 on the CPU, with Nemotron speaker labels when a job asks for them. Nothing leaves your Umbrel.
+
+
+  akou is also a call recorder for macOS; this app is its server mode, the same core.
+releaseNotes: ""
+developer: GeiserX
+website: https://geiserx.github.io/akou/server/
+dependencies: []
+repo: https://github.com/GeiserX/akou
+support: https://github.com/GeiserX/akou/issues
+port: 8476
+gallery: []
+path: ""
+defaultUsername: ""
+deterministicPassword: true
+backupIgnore:
+  - data/models/*
+submitter: GeiserX
+submission: https://github.com/getumbrel/umbrel-apps/pull/TBD
